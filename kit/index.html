@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sideline Fundraiser Kit</title>
+<meta name="description" content="Free fundraiser planner and profit calculator, plus a $19 kit of planning spreadsheets and ready-to-send sponsor letters for booster clubs and school groups.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Public+Sans:wght@400;600;700&family=Chivo+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: a gym scoreboard. Navy board, chalk-white type, one gold accent used only for the score and the buy action. Hero IS the working calculator. */
+:root{--bg:#f3f1ea;--ink:#14213d;--muted:#566079;--board:#14213d;--board-ink:#f4f1e6;--gold:#f2b705;--line:#d6d2c4;--card:#fffdf7;--good:#1f8a4c;--bad:#c0392b;
+--display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Chivo Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1220;--ink:#eef0f6;--muted:#a3abc0;--board:#182645;--line:#2a3554;--card:#121a2e;--good:#4cc783;--bad:#ff7b6b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1220;--ink:#eef0f6;--muted:#a3abc0;--board:#182645;--line:#2a3554;--card:#121a2e;--good:#4cc783;--bad:#ff7b6b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:1;margin:0;text-wrap:balance;letter-spacing:.01em}
+a{color:inherit}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{display:inline-block;background:var(--gold);color:#14213d;font:800 22px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;padding:16px 26px;border-radius:6px;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}.btn[aria-disabled="true"]{background:var(--line);color:var(--muted);cursor:default;filter:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
+.logo{font:800 26px/1 var(--display);text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+.logo span{color:var(--gold);background:var(--board);padding:2px 8px;border-radius:4px;margin-right:6px}
+header nav{display:flex;gap:18px;font-weight:600;font-size:15px}.logo{white-space:nowrap}@media (max-width:560px){header nav{display:none}}header nav a{text-decoration:none}header nav a:hover{text-decoration:underline}
+</style>
+<div class="wrap">
+<header>
+  <a class="logo" href="#top"><span>SK</span>Sideline Kit</a>
+  <nav><a href="planner/">Free planner</a><a href="#kit">The kit</a><a href="#price">Price</a><a href="#faq">Questions</a></nav>
+</header>
+</div>
+
+<style>
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;padding:28px 0 56px}
+.hero h1{font-size:clamp(46px,8vw,84px);font-weight:800}
+.hero h1 em{font-style:normal;background:var(--gold);color:#14213d;padding:0 8px;border-radius:4px}
+.hero p{max-width:46ch;color:var(--muted);margin:18px 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}.cta .alt{font-weight:700}
+.board{background:var(--board);color:var(--board-ink);border-radius:14px;padding:22px;border:4px solid #0b1428;box-shadow:0 18px 40px -18px rgba(10,20,45,.6)}
+.board .tag{font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.score{font:700 clamp(44px,9vw,72px)/1 var(--mono);color:var(--gold);margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.score.neg{color:#ff8a7a}
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 16px}
+.sub div{background:rgba(255,255,255,.07);border-radius:8px;padding:10px 12px}
+.sub b{display:block;font:700 24px/1.1 var(--mono);font-variant-numeric:tabular-nums}
+.sub small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fields label{font-size:13px;font-weight:600;display:grid;gap:4px}
+.fields input{width:100%;font:500 17px var(--mono);padding:9px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.95);color:#14213d}
+.verdict{margin-top:14px;font-weight:700;min-height:1.6em}
+.eg{font-size:12px;opacity:.7;margin-top:6px}
+@media (max-width:820px){.hero{grid-template-columns:1fr;gap:28px}}
+@media (max-width:420px){.fields{grid-template-columns:1fr}}
+</style>
+<main id="top" class="wrap">
+<section class="hero">
+  <div>
+    <h1>Know the <em>score</em> before you book the venue.</h1>
+    <p>Most booster fundraisers get planned on hope. The free planner shows what your event could raise, what it could lose and how many people need to show up. Once it is a go, the kit handles the rest: the budget, the sponsor letters and the checklists.</p>
+    <div class="cta"><a class="btn" href="planner/">Open the free planner</a><a class="alt" href="#price">See the $19 kit</a></div>
+  </div>
+  <div class="board" aria-label="Free fundraiser profit calculator">
+    <div class="tag">60-second estimate &middot; projected net</div>
+    <div class="score" id="net" aria-live="polite"></div>
+    <div class="sub">
+      <div><b id="be"></b><small>Break-even attendees</small></div>
+      <div><b id="pct"></b><small>Of your goal</small></div>
+    </div>
+    <form class="fields" id="calc">
+      <label>Attendees<input id="f-att" type="number" min="0" inputmode="numeric" value="80"></label>
+      <label>Ticket price ($)<input id="f-price" type="number" min="0" inputmode="decimal" value="75"></label>
+      <label>Sponsor money ($)<input id="f-spon" type="number" min="0" inputmode="decimal" value="1500"></label>
+      <label>Raffle, auction, other ($)<input id="f-other" type="number" min="0" inputmode="decimal" value="1200"></label>
+      <label>Fixed costs ($)<input id="f-fixed" type="number" min="0" inputmode="decimal" value="2000"></label>
+      <label>Cost per attendee ($)<input id="f-per" type="number" min="0" inputmode="decimal" value="18"></label>
+      <label>Profit goal ($)<input id="f-goal" type="number" min="0" inputmode="decimal" value="5000"></label>
+    </form>
+    <div class="verdict" id="verdict"></div>
+    <div class="eg">Starting numbers are an example. Replace them with yours. For quotes, deposits and worst-case loss, use the <a href="planner/">full free planner</a>.</div>
+  </div>
+</section>
+</main>
+
+<style>
+section.band{padding:56px 0;border-top:1px solid var(--line)}
+.band h2{font-size:clamp(34px,5.5vw,52px);font-weight:800;margin-bottom:10px}
+.lede{color:var(--muted);max-width:60ch;margin:0 0 28px}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.file{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;padding:22px}
+.file h3{font-size:28px;font-weight:700}.file .fmt{font:500 13px var(--mono);color:var(--muted);margin:6px 0 12px}
+.file ul{margin:0;padding-left:20px}.file li{margin:6px 0}
+@media (max-width:760px){.files{grid-template-columns:1fr}}
+</style>
+<style>
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px}
+.step .n{font:700 13px var(--mono);color:var(--muted);letter-spacing:.1em}
+.step h3{font-size:28px;font-weight:700;margin:6px 0 8px}.step p{margin:0 0 14px;color:var(--muted)}
+.step a{font-weight:700}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="how"><div class="wrap">
+  <h2>Decide first. Then run it.</h2>
+  <p class="lede">One free tool and one paid kit, built to be used in that order.</p>
+  <div class="steps">
+    <div class="step"><div class="n">STEP 1 &middot; FREE</div><h3>The Planner</h3>
+      <p>Enter your real quotes, price and sign-ups. It shows the cash you need up front, the loss if turnout is low, your break-even headcount and what to verify before you sign anything. No account. Your plan stays in your browser.</p>
+      <a href="planner/">Open the free planner</a></div>
+    <div class="step"><div class="n">STEP 2 &middot; $19</div><h3>The Kit</h3>
+      <p>Once the numbers say go, the kit gives you the working files: a budget and sponsor tracker, a volunteer schedule, an 8-week timeline and every letter you need to send.</p>
+      <a href="#price">See what is inside</a></div>
+  </div>
+</div></section>
+
+<section class="band" id="kit"><div class="wrap">
+  <h2>Two files. Every job covered.</h2>
+  <p class="lede">The kit is the paperwork a fundraiser chair usually builds from scratch at 11 p.m. It is already built. You fill in the blanks.</p>
+  <div class="files">
+    <div class="file">
+      <h3>The Planner</h3>
+      <div class="fmt">Fundraiser Kit Planner.xlsx &middot; Excel or Google Sheets</div>
+      <ul>
+        <li><b>Profit Planner</b> with income, costs, card fees, break-even point and a plain go or no-go verdict</li>
+        <li><b>Sponsor Tracker</b> that totals pledges, payments and what is still owed</li>
+        <li><b>Volunteer Schedule</b> that counts open shifts for you</li>
+        <li><b>8-Week Timeline</b> with 18 tasks. Type your event date once and every due date fills in</li>
+      </ul>
+    </div>
+    <div class="file">
+      <h3>The Letters</h3>
+      <div class="fmt">Fundraiser Kit Letters and Checklists.docx &middot; Word or Google Docs</div>
+      <ul>
+        <li><b>Sponsor request letter</b>, follow-up and thank-you</li>
+        <li><b>Sponsorship levels page</b> you can attach as is</li>
+        <li><b>Three family emails</b> and three social posts: launch, reminder, last call</li>
+        <li><b>Volunteer request</b>, day-of checklist and a results message for after</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.price{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;background:var(--board);color:var(--board-ink);border-radius:14px;padding:34px}
+.price .num{font:800 clamp(80px,16vw,140px)/.85 var(--display);color:var(--gold)}
+.price .num small{font-size:.3em;color:var(--board-ink);opacity:.8;display:block;letter-spacing:.1em}
+.price p{margin:0 0 18px;max-width:50ch}.price .fine{font-size:13px;opacity:.75;margin:14px 0 0}
+@media (max-width:640px){.price{grid-template-columns:1fr;gap:18px;padding:26px}}
+</style>
+<section class="band" id="price"><div class="wrap">
+  <div class="price">
+    <div class="num">$19<small>One time</small></div>
+    <div>
+      <h2>The whole kit, yours to reuse.</h2>
+      <p>Both files, instant download, editable forever. Use it for every event your club runs this year and next.</p>
+      <a class="btn" id="buy" href="#price" aria-disabled="true">On sale soon</a>
+      <p class="fine" id="buy-note">Checkout is being set up. The planner is free to use in the meantime.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.faq{max-width:720px}.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer}.faq p{margin:10px 0 0;color:var(--muted)}
+footer{padding:28px 0 44px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<section class="band" id="faq"><div class="wrap faq">
+  <h2>Questions</h2>
+  <details open><summary>Is the planner really free?</summary><p>Yes. No account, no email, no payment. It runs in your browser and your plan is not sent anywhere.</p></details>
+  <details><summary>Who is this for?</summary><p>Booster clubs, PTAs, youth sports teams, bands and any small volunteer group running a ticketed event, tournament, auction, raffle or product sale.</p></details>
+  <details><summary>What do I need to open the files?</summary><p>Excel and Word, or free Google Sheets and Google Docs. Upload the files to Google Drive and they open there.</p></details>
+  <details><summary>Does it work for any kind of fundraiser?</summary><p>Yes. The planner is built around income lines and cost lines, so you can rename them for a golf scramble, a dinner, a fun run or a car wash.</p></details>
+  <details><summary>Is this legal or tax advice?</summary><p>No. These are planning templates. Raffle rules and tax receipts vary by state and district, so check with your treasurer before you promise either.</p></details>
+  <details><summary>Will it guarantee we hit our goal?</summary><p>No tool can. What it does is show you the real numbers early enough to fix the plan or pick a better event.</p></details>
+</div></section>
+
+<footer><div class="wrap">Sideline Kit &middot; A free planner and paid templates for volunteer-run fundraisers. Both give estimates from the numbers you enter.</div></footer>
+
+<script>
+/* ====== SETTINGS: the only lines that ever need editing ====== */
+var CHECKOUT_URL = "";   // paste your checkout link between the quotes, e.g. "https://yourname.gumroad.com/l/fundraiser-kit"
+var PRICE = "$19";
+/* ============================================================== */
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var money=function(n){return (n<0?"-":"")+"$"+Math.abs(Math.round(n)).toLocaleString("en-US")};
+  var v=function(id){var n=parseFloat($(id).value);return isFinite(n)&&n>0?n:0};
+  function run(){
+    var att=v("f-att"),price=v("f-price"),inc=att*price+v("f-spon")+v("f-other");
+    var net=inc-v("f-fixed")-att*v("f-per"),goal=v("f-goal"),margin=price-v("f-per");
+    $("net").textContent=money(net);$("net").classList.toggle("neg",net<0);
+    $("be").textContent=margin>0?Math.ceil(v("f-fixed")/margin).toLocaleString("en-US"):"n/a";
+    $("pct").textContent=goal>0?Math.round(net/goal*100)+"%":"n/a";
+    var t;
+    if(margin<=0&&att>0)t="Your ticket price is below your cost per person. Raise the price or cut the per-person cost.";
+    else if(net<=0)t="This plan loses money. Rework it before you commit.";
+    else if(goal&&net>=goal)t="This plan clears your goal. Lock in the venue.";
+    else if(goal&&net>=.7*goal)t="Close. "+money(goal-net)+" more in sponsors gets you there.";
+    else if(goal)t="Short by "+money(goal-net)+". Cut costs or pick a different event.";
+    else t="Set a profit goal to get a verdict.";
+    $("verdict").textContent=t;
+    try{var s={};["f-att","f-price","f-spon","f-other","f-fixed","f-per","f-goal"].forEach(function(k){s[k]=$(k).value});localStorage.setItem("sk-calc",JSON.stringify(s))}catch(e){}
+  }
+  try{var s=JSON.parse(localStorage.getItem("sk-calc")||"{}");Object.keys(s).forEach(function(k){if($(k))$(k).value=s[k]})}catch(e){}
+  $("calc").addEventListener("input",run);$("calc").addEventListener("submit",function(e){e.preventDefault()});run();
+  if(/^https:\/\//.test(CHECKOUT_URL)){var b=$("buy");b.href=CHECKOUT_URL;b.removeAttribute("aria-disabled");b.textContent="Get the kit for "+PRICE;b.target="_blank";b.rel="noopener";
+    $("buy-note").textContent="Secure checkout. Instant download after payment.";}
+})();
+</script>
+</body>
+</html>
