@@ -83,3 +83,10 @@ The [live planner](https://williamalseth10.github.io/fundraiser-planner/) is pub
 New production changes still require William's approval. Local review changes are not live. After approval, rollback means reverting the specific approved batch on main, preserving saved-plan keys and schema. Do not disable hosting as a routine rollback.
 
 The website and downloaded HTML file keep separate saved plans. Transfer using Download backup file and Open a backup file. Local HTML opens offline; the hosted page still needs initial first-party delivery.
+
+## Sideline Kit pages (`kit/`)
+
+`kit/index.html` is the sales page for the paid Fundraiser Kit. `kit/planner/index.html` is a generated, neutrally branded copy of the planner that links to it. The club page at the repository root is unchanged and keeps its own saved plans.
+
+- Rebuild the copy after any planner change: `node scripts/build.js && node scripts/build-sideline.js`. Never edit `kit/planner/index.html` by hand.
+- To switch on the buy button, set `CHECKOUT_URL` near the bottom of `kit/index.html` to the checkout link.
