@@ -159,7 +159,7 @@ section.band{padding:56px 0;border-top:1px solid var(--line)}
     <div class="num">$19<small>One time</small></div>
     <div>
       <h2>The whole kit, yours to reuse.</h2>
-      <p>Both files, instant download, editable forever. Use it for every event your club runs this year and next.</p>
+      <p>Both files, instant download, editable forever. Use it for every event your club runs this year and next. One-time payment, no subscription, 30-day money-back guarantee.</p>
       <a class="btn" id="buy" href="#price" aria-disabled="true">On sale soon</a>
       <p class="fine" id="buy-note">Checkout is being set up. The planner is free to use in the meantime.</p>
     </div>
@@ -181,7 +181,7 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:14px;border-top:1px soli
   <details><summary>Will it guarantee we hit our goal?</summary><p>No tool can. What it does is show you the real numbers early enough to fix the plan or pick a better event.</p></details>
 </div></section>
 
-<footer><div class="wrap">Sideline Kit &middot; A free planner and paid templates for volunteer-run fundraisers. Both give estimates from the numbers you enter.</div></footer>
+<footer><div class="wrap">Sideline Kit &middot; A free planner and paid templates for volunteer-run fundraisers. Both give estimates from the numbers you enter and are not legal, tax or financial advice. Not affiliated with any school, PTA or booster organization.<br><a href="legal.html#terms">Terms</a> &middot; <a href="legal.html#refunds">Refunds</a> &middot; <a href="legal.html#privacy">Privacy</a> &middot; <a href="legal.html#contact">Contact</a> &middot; &copy; 2026 Sideline Kit</div></footer>
 
 <script>
 /* ====== SETTINGS: the only lines that ever need editing ====== */
@@ -211,7 +211,7 @@ var PRICE = "$19";
   try{var s=JSON.parse(localStorage.getItem("sk-calc")||"{}");Object.keys(s).forEach(function(k){if($(k))$(k).value=s[k]})}catch(e){}
   $("calc").addEventListener("input",run);$("calc").addEventListener("submit",function(e){e.preventDefault()});run();
   if(/^https:\/\//.test(CHECKOUT_URL)){var b=$("buy");b.href=CHECKOUT_URL;b.removeAttribute("aria-disabled");b.textContent="Get the kit for "+PRICE;b.target="_blank";b.rel="noopener";
-    $("buy-note").textContent="Secure checkout. Instant download after payment.";}
+    $("buy-note").textContent="Checkout by Gumroad. Sales tax may be added where it applies. Instant download after payment.";}
 })();
 </script>
 </body>
