@@ -84,7 +84,7 @@ New production changes still require William's approval. Local review changes ar
 
 The website and downloaded HTML file keep separate saved plans. Transfer using Download backup file and Open a backup file. Local HTML opens offline; the hosted page still needs initial first-party delivery.
 
-## Sideline Kit pages (`kit/`)
+## Fundraiser Playbook pages (`kit/`)
 
 `kit/index.html` is the sales page for the paid Fundraiser Kit. `kit/planner/index.html` is a generated, neutrally branded copy of the planner that links to it. The club page at the repository root is unchanged and keeps its own saved plans.
 
