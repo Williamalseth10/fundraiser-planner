@@ -242,5 +242,55 @@ var PRICE = "$19";
     $("buy-note").textContent="Checkout by Gumroad. Sales tax may be added where it applies. Instant download after payment.";}
 })();
 </script>
+<!-- Visit counter (GoatCounter). Site code: fundraiserplaybook (the
+     GoatCounter account). Privacy limits:
+     - path: only the bare page path (no ?query, no #hash).
+     - referrer: only the referring site and page path (no ?query, no #hash).
+     - title: a fixed page name, never the live document title.
+     - no_events: no click or form events are counted.
+     GoatCounter's count.js also copies the page's ?query into a separate "q" value, and the
+     quick check's "Copy a link to this estimate" puts the entered numbers in that query.
+     The small guard below removes "q" from any request this page sends to GoatCounter. -->
+<script>
+(function () {
+  var TITLE = "The Fundraiser Playbook";
+  function cut(s) { s = String(s == null ? "" : s); var i = s.search(/[?#]/); return i < 0 ? s : s.slice(0, i); }
+  function bareReferrer(r) {
+    if (!r) return "";
+    try { var u = new URL(r); return (u.protocol === "http:" || u.protocol === "https:") ? u.origin + u.pathname : ""; }
+    catch (e) { return ""; }
+  }
+  function clean(url) {
+    url = String(url);
+    try {
+      var u = new URL(url, location.href);
+      if (!/(^|\.)goatcounter\.com$/.test(u.hostname)) return url;
+      u.searchParams.delete("q");
+      if (u.searchParams.has("p")) u.searchParams.set("p", cut(u.searchParams.get("p")));
+      if (u.searchParams.has("r")) u.searchParams.set("r", bareReferrer(u.searchParams.get("r")));
+      if (u.searchParams.has("t")) u.searchParams.set("t", TITLE);
+      return u.href;
+    } catch (e) { return url; }
+  }
+  try {
+    if (navigator.sendBeacon) {
+      var beacon = navigator.sendBeacon;
+      navigator.sendBeacon = function (url, data) { return beacon.call(navigator, clean(url), data); };
+    }
+    var d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+    if (d && d.set) Object.defineProperty(HTMLImageElement.prototype, "src", {
+      configurable: true, enumerable: d.enumerable, get: d.get,
+      set: function (v) { d.set.call(this, clean(v)); }
+    });
+  } catch (e) {}
+  window.goatcounter = {
+    no_events: true,
+    path: function () { return location.pathname || "/"; },
+    referrer: bareReferrer,
+    title: TITLE
+  };
+})();
+</script>
+<script data-goatcounter="https://fundraiserplaybook.goatcounter.com/count" referrerpolicy="no-referrer" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
