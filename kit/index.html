@@ -91,7 +91,7 @@ header nav{display:flex;gap:18px;font-weight:600;font-size:15px}.logo{white-spac
     </form>
     <div class="verdict" id="verdict" role="status"></div>
     <div class="fix" id="fix" hidden><div class="fixh">Any one of these closes the gap</div><ul id="fixlist"></ul></div>
-    <div class="share"><button type="button" class="sharebtn" id="share">Copy a link to this estimate</button><input id="sharelink" type="text" readonly hidden aria-label="Link to this estimate"><span id="sharemsg" role="status"></span></div>
+    <div class="share"><button type="button" class="sharebtn" id="share">Copy a link to this estimate</button><button type="button" class="sharebtn" id="printbtn">Print a one-page summary for your board</button><input id="sharelink" type="text" readonly hidden aria-label="Link to this estimate"><span id="sharemsg" role="status"></span></div>
     <div class="eg">Starting numbers are an example. Replace them with yours. For quotes, deposits and worst-case loss, use the <a href="planner/">full free planner</a>.</div>
   </div>
 </section>
@@ -237,10 +237,79 @@ var PRICE = "$19";
     var done=function(){msg.textContent="Link copied. Paste it into an email or text."},fail=function(){msg.textContent="Copy the link from the box."};
     try{navigator.clipboard.writeText(u).then(done,fail)}catch(e){fail()}
   });
+  function fillPrint(){
+    var labels={"f-att":"Attendees","f-price":"Ticket price","f-spon":"Sponsor money","f-other":"Raffle, auction, other","f-fixed":"Fixed costs","f-per":"Cost per attendee","f-goal":"Profit goal"};
+    var fmt=function(k){var n=v(k);return k==="f-att"?n.toLocaleString("en-US",{maximumFractionDigits:2}):n.toLocaleString("en-US",{style:"currency",currency:"USD",minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
+    $("po-inputs").innerHTML=F.map(function(k){return "<tr><td>"+labels[k]+"</td><td class=\"n\">"+fmt(k)+"</td></tr>"}).join("");
+    $("po-net").textContent=$("net").textContent;$("po-be").textContent=$("be").textContent;$("po-pct").textContent=$("pct").textContent;
+    $("po-verdict").textContent=$("verdict").textContent;
+    $("po-fix").innerHTML=$("fixlist").innerHTML;$("po-fixwrap").hidden=$("fix").hidden;
+    $("po-link").textContent=link();
+    $("po-date").textContent=new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+  }
+  window.addEventListener("beforeprint",fillPrint);
+  $("printbtn").addEventListener("click",function(){fillPrint();window.print()});
   $("calc").addEventListener("input",run);$("calc").addEventListener("submit",function(e){e.preventDefault()});run();
   if(/^https:\/\//.test(CHECKOUT_URL)){var b=$("buy");b.href=CHECKOUT_URL;b.removeAttribute("aria-disabled");b.textContent="Get the kit for "+PRICE;b.target="_blank";b.rel="noopener";
     $("buy-note").textContent="Checkout by Gumroad. Sales tax may be added where it applies. Instant download after payment.";}
 })();
 </script>
+
+<!-- Print-only one-page board summary of the quick check. Hidden on screen. Filled in from the
+     quick check just before printing (beforeprint), so a plain Ctrl/Cmd+P gets the same page. -->
+<style>
+#printout{display:none}
+@media print{
+@page{margin:0.6in}
+html,body{background:#fff!important;color:#111!important}
+body>*:not(#printout){display:none!important}
+#printout{display:block!important;font:11.5pt/1.45 var(--body);color:#111}
+#printout *{color:#111!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important}
+.po-brand{font:800 13pt var(--body);letter-spacing:.08em;text-transform:uppercase;border-bottom:2.5pt solid #111;padding-bottom:5pt}
+#printout h1{font:800 30pt/1.05 var(--display);text-transform:uppercase;margin:14pt 0 2pt}
+.po-date{margin:0 0 12pt;font-size:10.5pt}
+.po-results{display:grid;grid-template-columns:1fr;border:1.5pt solid #111;border-radius:6pt;padding:4pt 12pt;margin:0 0 10pt}
+.po-results>div{display:flex;justify-content:space-between;align-items:baseline;gap:14pt;padding:5pt 0}
+.po-results>div+div{border-top:.75pt solid #999}
+#printout .po-results small,.po-in th{font:600 10pt var(--body);letter-spacing:.08em;text-transform:uppercase}
+.po-results b{font:700 17pt/1.2 var(--body);font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
+.po-results>div:first-child b{font-size:26pt}
+
+.po-verdict{font-weight:700;font-size:12.5pt;border-left:4pt solid #111;padding:4pt 0 4pt 9pt;margin:0 0 12pt}
+#printout h2{font:700 15pt var(--display);text-transform:uppercase;margin:12pt 0 5pt;letter-spacing:.02em}
+.po-in{width:100%;border-collapse:collapse}
+.po-in td,.po-in th{border-bottom:.75pt solid #999;padding:4pt 6pt;text-align:left;font-size:11pt}
+.po-in td.n{text-align:right;font:500 11.5pt var(--body);font-variant-numeric:tabular-nums;white-space:nowrap}
+.po-in thead th{border-bottom:1.5pt solid #111}.po-in th.n{text-align:right}
+.po-fix{margin:4pt 0 0;padding-left:18pt}
+.po-fix li{margin:2pt 0}
+.po-link{font:500 10pt var(--body);word-break:break-all;border:1pt solid #999;border-radius:4pt;padding:6pt 8pt;margin:0}
+.po-disc{margin:14pt 0 0;font-size:10pt}
+.po-foot{margin:6pt 0 0;padding-top:6pt;border-top:.75pt solid #999;font-size:9pt}
+#printout section{break-inside:avoid}
+}
+</style>
+<main id="printout">
+  <div class="po-brand">The Fundraiser Playbook</div>
+  <h1>Quick check estimate</h1>
+  <p class="po-date">Printed <span id="po-date"></span></p>
+  <div class="po-results">
+    <div><small>Projected net</small><b id="po-net"></b></div>
+    <div><small>Attendees to break even</small><b id="po-be"></b></div>
+    <div><small>Of your profit goal</small><b id="po-pct"></b></div>
+  </div>
+  <p class="po-verdict" id="po-verdict"></p>
+  <section>
+    <h2>The numbers entered</h2>
+    <table class="po-in"><thead><tr><th>Input</th><th class="n">Amount</th></tr></thead><tbody id="po-inputs"></tbody></table>
+  </section>
+  <section id="po-fixwrap"><h2>Any one of these closes the gap</h2><ul class="po-fix" id="po-fix"></ul></section>
+  <section>
+    <h2>Link to this estimate (open it to see or change the numbers)</h2>
+    <p class="po-link" id="po-link"></p>
+  </section>
+  <p class="po-disc">An estimate, not a guarantee. Check raffle rules and tax questions with your treasurer, district and state.</p>
+  <p class="po-foot">Made with the free Fundraiser Playbook quick check &middot; https://williamalseth10.github.io/fundraiser-planner/kit/</p>
+</main>
 </body>
 </html>
