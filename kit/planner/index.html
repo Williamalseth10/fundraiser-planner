@@ -246,6 +246,7 @@ pre.survey { white-space: pre-wrap; background: var(--surface-2); padding: 14px;
 .chk > span { display: flex; flex-direction: column; }
 .chk .help { margin-top: 2px; }
 .storage-note { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 15px; color: var(--text-2); max-width: 64ch; }
+.sponsor-help{position:static;pointer-events:auto;margin:12px 0;padding:10px 12px;border:1px solid #ddd;border-radius:8px;font-size:.95em}
 .sum-title { font-size: 22px; margin: 0 0 8px; color: var(--purple); }
 .status-line { margin: 0 0 6px; }
 .meaning { color: var(--text-2); margin: 0 0 14px; max-width: 72ch; }
@@ -335,7 +336,7 @@ footer.site-foot { border-top: 1px solid var(--border); color: var(--muted); fon
     --ok: #19552c; --warn: #65420b; --bad: #861f1a; --unk: #584411;
     --ok-bg: #fff; --warn-bg: #fff; --bad-bg: #fff; --unk-bg: #fff; --demo-bg: #fff;
   }
-  .site, .steplist, .stepnav, .row-actions, button, #save-panel, #status, .tip, .storage-note, .noprint { display: none !important; }
+  .site, .steplist, .stepnav, .row-actions, button, #save-panel, #status, .tip, .storage-note, .sponsor-help, .noprint { display: none !important; }
   .whatif { break-before: page; }
   .scroll-hint { display: none !important; }
   body { background: #fff; color: #000; font-size: 12pt; } main { padding: 0; }
@@ -2777,7 +2778,24 @@ footer.site-foot { border-top: 1px solid var(--border); color: var(--muted); fon
         ${num('volunteerHoursAvailable', 'Volunteer hours your club can realistically give (blank = not sure)', { placeholder: 'not sure' })}
         ${num('settings.volunteerHourValue', 'Optional: value each volunteer hour at ($)', { placeholder: 'leave blank' })}
       </div>
-      <p class="hint">Volunteer time is shown next to the money, not subtracted from it, unless you give it a dollar value.</p>`;
+      <p class="hint">Volunteer time is shown next to the money, not subtracted from it, unless you give it a dollar value.</p>
+      ${volunteerShiftHelp()}`;
+  }
+
+  // Volunteers step: free shift-planning tips first, then one muted line to the kit contents. Never links to checkout. Hidden in print.
+  function volunteerShiftHelp() {
+    const need = Math.max(0, ...state.options.map((o) => (o.volunteerHours == null || o.volunteerHours === '' ? 0 : Number(o.volunteerHours) || 0)));
+    const avail = state.volunteerHoursAvailable == null || state.volunteerHoursAvailable === '' ? null : Number(state.volunteerHoursAvailable);
+    const short = avail != null && need > avail;
+    return `<aside class="sponsor-help noprint" aria-label="Turning volunteer hours into shifts">
+      <p><strong>${short ? 'Your busiest option needs more volunteer hours than the club says it can give. Smaller shifts are easier to fill.' : 'Volunteer hours are easier to fill once they are split into shifts.'}</strong></p>
+      <ul class="plain">
+        <li>List each job by time, such as setup, the sales or check-in table, and cleanup, and write how many people each shift needs.</li>
+        <li>Ask for one named shift with a start and end time, not "anyone who can help."</li>
+        <li>Name a backup for each shift before the event, and write down who said yes.</li>
+      </ul>
+      <p class="muted">Want the shift list and the ask ready to use? The Fundraiser Playbook Kit, made by The Fundraiser Playbook, includes a Volunteer Schedule that counts open shifts for you, plus a volunteer request and a day-of checklist. <a href="../#kit">See what's in the kit</a></p>
+    </aside>`;
   }
 
   function renderSponsors() {
@@ -2799,7 +2817,23 @@ footer.site-foot { border-top: 1px solid var(--border); color: var(--muted); fon
         <td>${optSel(j, s.optionId, nm)}</td>
         <td><button class="link" data-action="del-sponsor" data-j="${j}" aria-label="Remove ${nm}">✕</button></td></tr>`; }).join('')}</tbody>
     </table></div><button class="small" data-action="add-sponsor">+ Add sponsor or donation</button>
-    <p class="hint">In-kind donations are never counted as cash. They only reduce a one-time cost from step 5 that they actually replace, up to that cost's amount.</p>`;
+    <p class="hint">In-kind donations are never counted as cash. They only reduce a one-time cost from step 5 that they actually replace, up to that cost's amount.</p>
+    ${sponsorAskHelp()}`;
+  }
+
+  // Shown only when at least one sponsor is still "hoped-for". Free tips first; one link to the kit contents, never to checkout.
+  function sponsorAskHelp() {
+    const hoped = (state.sponsorships || []).filter((s) => s.status === 'hoped').length;
+    if (!hoped) return '';
+    return `<aside class="sponsor-help noprint" aria-label="Turning hoped-for sponsors into written commitments">
+      <p><strong>${hoped === 1 ? '1 sponsor is' : `${hoped} sponsors are`} still hoped-for, so ${hoped === 1 ? 'it does' : 'they do'} not count toward break-even yet.</strong></p>
+      <ul class="plain">
+        <li>Ask for a specific amount or level, not "anything helps."</li>
+        <li>Ask for the promise in writing (an email reply is enough), then change the status here to Committed.</li>
+        <li>Set a reply-by date that is before your venue or vendor deposit is due.</li>
+      </ul>
+      <p class="muted">Want the paperwork done for you? The Fundraiser Playbook Kit, made by the maker of this free planner, includes a sponsor request letter, follow-up and thank-you, a sponsorship levels page and a Sponsor Tracker that totals pledges, payments and what is still owed. $19 one-time, 30-day money-back guarantee. <a href="../#kit">See what's in the kit</a></p>
+    </aside>`;
   }
 
   let surveyOpen = false;
