@@ -4733,7 +4733,14 @@ Report raw counts, never percentages applied to a whole school or community. Sur
         <details class="qs"><summary>Break-even, cash and volunteer time</summary><ul class="plain">${o.more.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></details></article>`).join('')}</section>
         ${brief.questions.length ? `<section class="panel"><h2>Questions for the board</h2>${brief.questions.map((q) => `<div class="board-question"><h3>${esc(q.title)}</h3><ul class="plain">${q.lines.map((line) => `<li>${esc(line)}</li>`).join('')}</ul></div>`).join('')}</section>` : ''}
         <div class="row-actions"><a class="btn ghost" href="#step-scenarios">Edit turnout estimates</a>
-        <a class="btn ghost" href="#research">Research and past results</a><a class="btn ghost" href="#step-options">Edit fundraiser options</a></div></div>`;
+        <a class="btn ghost" href="#research">Research and past results</a><a class="btn ghost" href="#step-options">Edit fundraiser options</a></div>
+        ${['shortlist', 'tie'].includes(brief.recommendation.status) ? `<aside class="storage-note noprint" aria-label="Before you buy: questions about the kit" style="max-width:720px;margin:24px auto 0">
+          <p><strong>Before you buy: questions about the kit</strong></p>
+          <details><summary>What does the kit add to this free planner?</summary><p>This planner helps you decide whether a fundraiser is worth running, and it stays free. The Fundraiser Playbook Kit, made by The Fundraiser Playbook, is for after your group decides to go ahead. It adds the working files for running the event: a spreadsheet with a Profit Planner, Sponsor Tracker, Volunteer Schedule and 8-Week Timeline, and a letters pack with a sponsor request, follow-up and thank-you, a sponsorship levels page, family emails, social posts, a volunteer request, a day-of checklist and a results message.</p></details>
+          <details><summary>What files do I get, and how do they reach me?</summary><p>Two editable files: Fundraiser Kit Planner.xlsx, a spreadsheet that opens in Excel or Google Sheets, and Fundraiser Kit Letters and Checklists.docx, a document that opens in Word or Google Docs. It is a one-time download. The kit page describes it as an instant download after payment, and Gumroad, which handles checkout, delivers the files.</p></details>
+          <details><summary>What if the kit isn't right for us?</summary><p>The kit comes with a 30-day money-back guarantee. If it is not useful to you, ask for a refund within 30 days of purchase: reply to your Gumroad receipt email or email <a href="mailto:william@riseallstar.com">william@riseallstar.com</a>.</p></details>
+          <p class="muted">Optional kit: The Fundraiser Playbook Kit, made by The Fundraiser Playbook, is $19 one-time. <a href="../#kit">See what's in the kit</a></p>
+        </aside>` : ''}</div>`;
   }
 
   function viewResults() {
