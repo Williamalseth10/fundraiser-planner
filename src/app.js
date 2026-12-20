@@ -2039,7 +2039,7 @@ Report raw counts, never percentages applied to a whole school or community. Sur
     const openBackup = '<button class="home-link" data-action="choose-backup">Open a backup file</button>';
     if (touched && !state.isDemo) {
       return `<section class="home-card">
-        <p class="eyebrow">Edmonds-Woodway Booster Club</p>
+        <p class="eyebrow">The Fundraiser Playbook</p>
         <h1>${esc(state.eventName || 'Your fundraiser plan')}</h1>
         <p class="lede">Continue at step ${STEPS.indexOf(lastStep) + 1} of ${STEPS.length} · ${esc(lastStep.short)}</p>
         <div class="cta"><a class="btn" href="#step-${lastStep.id}">Continue my plan</a><a class="btn ghost" href="#decision">See my results</a></div>
@@ -2051,7 +2051,7 @@ Report raw counts, never percentages applied to a whole school or community. Sur
       </section>`;
     }
     return `<section class="home-card">
-      <p class="eyebrow">Edmonds-Woodway Booster Club</p>
+      <p class="eyebrow">The Fundraiser Playbook</p>
       <h1>Plan your <em>fundraiser.</em></h1>
       <p class="lede">Find out what the club could raise, what it could lose, and how many people need to take part.</p>
       ${newPlanControls()}
