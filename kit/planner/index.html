@@ -159,8 +159,8 @@ label.small { position: relative; }
 .steplist li.res a::before { content: "→"; background: none; }
 @media (max-width: 860px) {
   .wiz { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .steplist { position: static; overflow-x: auto; padding-bottom: 4px; }
-  .steplist ol { flex-direction: row; gap: 6px; }
+  .steplist { position: static; overflow-x: visible; padding-bottom: 0; }
+  .steplist ol { flex-direction: row; flex-wrap: wrap; gap: 6px; }
   .steplist li a { white-space: nowrap; background: var(--surface); border: 1px solid var(--border); padding: 6px 10px; font-size: 14px; min-height: 44px; align-items: center; }
   .steplist li.res a { margin-top: 0; border-top: 1px solid var(--border); border-radius: 8px; padding-top: 6px; }
 }
