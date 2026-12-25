@@ -1,9 +1,5 @@
-q1 "
-q2 "
 q3 &amp;quot;
-q4 &#34;
-q5 &#34;
-q6 &#x22;
-a1 &amp;amp;
-l1 &lt;
-g1 &gt;
+q6 &amp;amp;quot;
+q7 &amp;amp;amp;quot;
+q8 &amp;amp;amp;amp;quot;
+ctx1 x&amp;quot;y
