@@ -1,0 +1,9 @@
+plain &
+amp &
+double &amp;
+lt <
+doublelt &lt;
+gt >
+quot "
+apos &#39;
+numeric &#38;
