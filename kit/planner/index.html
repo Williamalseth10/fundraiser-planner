@@ -385,7 +385,7 @@ footer.site-foot { border-top: 1px solid var(--border); color: var(--muted); fon
       <a href="#decision" data-nav="results">Results</a>
       <a href="#research" data-nav="research">Research</a>
       <a href="#guide" data-nav="guide">How to use</a>
-      <button data-action="toggle-save" aria-controls="save-panel" aria-expanded="false">Save & backup</button>
+      <button data-action="toggle-save" aria-controls="save-panel" aria-expanded="false">Save &amp; backup</button>
     </nav>
   </div>
 </header>
@@ -395,7 +395,7 @@ footer.site-foot { border-top: 1px solid var(--border); color: var(--muted); fon
 <div class="gutter"><div class="wrap">
   <div id="save-panel" hidden>
     <section class="panel">
-      <h2>Save & backup</h2>
+      <h2>Save &amp; backup</h2>
       <p>Your plan saves by itself, but <b>only in this browser on this device</b>. If saving ever fails, a red “Not saved” warning appears at the top until it works again. It is not stored online, it does not sync to other devices, and clearing your browser data can erase it. Download a backup file to keep a copy you control.</p>
       <div class="row-actions">
         <button class="btn dl-only" data-requires-plan data-action="download-backup">Download backup file</button>
@@ -2479,7 +2479,7 @@ footer.site-foot { border-top: 1px solid var(--border); color: var(--muted); fon
   let openOption = 0;
 
   // ---------- helpers ----------
-  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (ch) => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": '&#39;' }[ch]));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '"', "'": '&#39;' }[ch]));
   const money = (x) => {
     const n = Number(x) || 0;
     const s = Math.abs(n).toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: Math.abs(n) % 1 ? 2 : 0 });
@@ -4480,9 +4480,9 @@ Report raw counts, never percentages applied to a whole school or community. Sur
         <div class="cta"><a class="btn" href="#step-${lastStep.id}">Continue my plan</a><a class="btn ghost" href="#decision">See my results</a></div>
         <p><a href="#ideas">Find another fundraiser to compare</a></p>
         <details id="other-plan" class="other-plan"${showNewPlan ? ' open' : ''}><summary>Start another plan</summary>
-          <p>A new plan replaces the one on screen. You can restore the previous plan from Save & backup.</p>${newPlanControls()}</details>
+          <p>A new plan replaces the one on screen. You can restore the previous plan from Save &amp; backup.</p>${newPlanControls()}</details>
         <div class="home-tools">${openBackup}<a href="#guide">How to use the planner</a></div>
-        <p class="hint">Opening a file replaces the plan on screen. Save & backup can restore the previous plan.</p>
+        <p class="hint">Opening a file replaces the plan on screen. Save &amp; backup can restore the previous plan.</p>
       </section>`;
     }
     return `<section class="home-card">
@@ -4545,7 +4545,7 @@ Report raw counts, never percentages applied to a whole school or community. Sur
         </details>
       </section>
       <section class="panel"><h2>Keep a copy of your plan</h2>
-        <p>Work saves in this browser on this device. The website and downloaded HTML file keep separate saved plans. To move a plan, choose <b>Save & backup → Download backup file</b>, then <b>Open a backup file</b> in the other copy.</p>
+        <p>Work saves in this browser on this device. The website and downloaded HTML file keep separate saved plans. To move a plan, choose <b>Save &amp; backup → Download backup file</b>, then <b>Open a backup file</b> in the other copy.</p>
         <details class="detail"><summary>What happens if I start over or saving fails?</summary>
           <p>Starting a new plan or opening a file keeps the current saved plan as the previous plan. <b>Restore previous plan</b> swaps it back. The browser keeps one previous plan. Download a file for each plan you want to keep longer.</p>
           <p>Clearing site data or closing a private browsing session can remove local work. If you see the red <b>Not saved</b> warning, use its <b>Download backup file</b> button to keep your latest edits.</p>
