@@ -2479,7 +2479,7 @@ footer.site-foot { border-top: 1px solid var(--border); color: var(--muted); fon
   let openOption = 0;
 
   // ---------- helpers ----------
-  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '"', "'": '&#39;' }[ch]));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&amp;quot;', "'": '&#39;' }[ch]));
   const money = (x) => {
     const n = Number(x) || 0;
     const s = Math.abs(n).toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: Math.abs(n) % 1 ? 2 : 0 });
